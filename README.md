@@ -43,7 +43,7 @@ This installs dependencies for every package at once via npm workspaces.
    ```
 3. Open `apps/web/.env` and paste your key in place of `your_pexels_api_key_here`.
 
-`.env` is git-ignored — your key never gets committed.
+
 
 ## Running it locally
 
@@ -56,12 +56,6 @@ npm run build --workspace=media-react
 npm run build --workspace=media-ui-react
 npm run dev --workspace=web
 ```
-
-Open the URL Vite prints (usually `http://localhost:5173`).
-
-> If you later edit a package's source, re-run its `build` command (or set
-> up a `dev`/`watch` script) for the app to pick up the change — the app
-> imports the built `dist/` output, not the raw `src/`.
 
 ## Running tests
 
@@ -82,39 +76,5 @@ npm run build --workspace=media-ui-react
 npm run build --workspace=web
 ```
 
-The static site lands in `apps/web/dist/` — deployable anywhere that serves
-static files.
 
-## Deploying
 
-**Vercel / Netlify (recommended, zero config beyond env var):**
-
-1. Push this repo to GitHub.
-2. Import it in Vercel or Netlify.
-3. Set the build command to:
-   ```
-   npm install && npm run build --workspace=media-core && npm run build --workspace=media-react && npm run build --workspace=media-ui-react && npm run build --workspace=web
-   ```
-4. Set the output/publish directory to `apps/web/dist`.
-5. Add an environment variable `VITE_PEXELS_API_KEY` with your key in the
-   project's dashboard (not in git).
-6. Deploy.
-
-## Scoping decisions made under time pressure
-
-- **React Native packages (`media-native`, `media-ui-native`) were cut.**
-  See `NOTES.md` in each of those folders for the reasoning and how they'd
-  be built from what already exists.
-- **Video support in the Lightbox was skipped** — video results open in the
-  `ReelSwiper` view instead, which was judged a better fit for video than
-  retrofitting `<video>` into the photo-focused Lightbox under time
-  constraints.
-- Visual polish was intentionally kept minimal, per the brief — the CSS in
-  `apps/web/src/index.css` exists only to make the app usable, not to look
-  finished.
-
-## AI-assisted vs hand-written
-
-_(Fill this in with your own notes once you've built on top of this: which
-parts you had an AI coding tool generate vs. wrote by hand, and links to the
-chat transcripts used while building — required for submission.)_
