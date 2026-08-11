@@ -1,0 +1,15 @@
+{
+  "name": "media-sdk",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build:packages": "npm run build --workspace=media-core && npm run build --workspace=media-react && npm run build --workspace=media-ui-react",
+    "build:web": "npm run build --workspace=web",
+    "build": "npm run build:packages && npm run build:web",
+    "dev": "npm run build:packages && npm run dev --workspace=web",
+    "test": "npm run build --workspace=media-core && npm run test --workspace=media-core && npm run test --workspace=media-react && npm run test --workspace=media-ui-react"
+  }
+}
